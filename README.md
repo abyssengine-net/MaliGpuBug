@@ -17,7 +17,7 @@ It was cut down from a 2D game made with Bevy 0.20, which shows the same boxes. 
 | Samsung Galaxy A16 5G (SM-S166V) | Mali-G68 | v1.r38p1-01eac0 | 17 | this app: 2 to 3% of frames |
 | Google Pixel 8a | Mali-G715 | v1.r54p3-00eac0 | 17 | this app: 1 of 5,351 frames in three 30 s recordings at 60 Hz (the game: 3 of 4,202) |
 
-The game does not show it on an Adreno 660 (Sony Xperia 1 III, Android 13).
+Not on an Adreno 660 (Sony Xperia 1 III, Android 13, 60 Hz): this app 0 of 5,419 frames in three 30 s recordings, with the text band's brightness within 0.1 of a level throughout (a frame with the boxes drops it by 40); the game none either.
 
 ## Run it
 
