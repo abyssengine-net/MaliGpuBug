@@ -2,9 +2,11 @@
 
 A small Android app (Rust, wgpu 30 on Vulkan, no Java) that shows a rendering bug on Mali GPUs. In single frames, at random, text drawn in a render pass that loads a color target shows on black boxes.
 
-![Three frames in a row: the middle one has black boxes under the text](boxes.png)
+![Three frames in a row on the Galaxy A16: the middle one has black boxes under the text](boxes.png)
 
-The black covers the pixels the glyphs' quads cover, within whole rows of tiles. The pixels between the quads, and the quads outside those rows, are right.
+In that frame every tile the text pass draws into is black under the text: whole 16 x 16 tiles on the Mali-G68, whole 32 x 32 tiles on the Mali-G715 (box edges measured in the recordings, all at multiples of the tile size). The glyphs come out right on top of the black, and every tile the text does not touch keeps the sprites and the background.
+
+![The same on the Pixel 8a, with 32 x 32 tiles](boxes-pixel.png)
 
 It was cut down from a 2D game made with Bevy 0.20, which shows the same boxes. Each frame records the same render passes, in the same order, with the same formats, usages, load and store operations and blend states.
 
@@ -13,7 +15,7 @@ It was cut down from a 2D game made with Bevy 0.20, which shows the same boxes. 
 | Phone | GPU | Driver | Android | |
 |---|---|---|---|---|
 | Samsung Galaxy A16 5G (SM-S166V) | Mali-G68 | v1.r38p1-01eac0 | 17 | this app: 2 to 3% of frames |
-| Google Pixel 8a | Mali-G715 | v1.r54p3 | 17 | the game: about 1 frame in 1,400; this app not tried yet |
+| Google Pixel 8a | Mali-G715 | v1.r54p3-00eac0 | 17 | this app: 1 of 5,351 frames in three 30 s recordings at 60 Hz (the game: 3 of 4,202) |
 
 The game does not show it on an Adreno 660 (Sony Xperia 1 III, Android 13).
 

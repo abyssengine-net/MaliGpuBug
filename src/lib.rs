@@ -16,11 +16,12 @@
 //! As in Bevy, the five passes are recorded at the same time, each on a thread of its own, and
 //! submitted together, in order, in one `vkQueueSubmit`.
 //!
-//! The bug: in single frames, at random, the text shows on black boxes: black where the glyphs'
-//! quads cover, within whole rows of tiles. Two system properties switch the conditions off:
-//! `debug.malitilebug.first 0` leaves out the first camera's copy and copies the color target onto
-//! the window with no blending, and `debug.malitilebug.threads 0` records the passes one after
-//! another on one thread. With either, the boxes do not show.
+//! The bug: in single frames, at random, the text shows on black boxes: every whole tile the text
+//! pass draws into is black under the glyphs (16 x 16 on a Mali-G68, 32 x 32 on a Mali-G715). Two
+//! system properties switch the conditions off: `debug.malitilebug.first 0` leaves out the first
+//! camera's copy and copies the color target onto the window with no blending, and
+//! `debug.malitilebug.threads 0` records the passes one after another on one thread. With either,
+//! the boxes do not show.
 
 use std::time::{Duration, Instant};
 
