@@ -1,0 +1,25 @@
+[package]
+name = "mali-tile-bug"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+# NativeActivity loads lib<name>.so, named in AndroidManifest.xml.
+name = "main"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+# The same wgpu as the engine the bug was found in (Bevy 0.20).
+wgpu = { version = "=30.0.2", default-features = false, features = ["std", "parking_lot", "wgsl", "vulkan"] }
+android-activity = { version = "0.6", features = ["native-activity"] }
+ndk = "0.9"
+raw-window-handle = "0.6"
+log = "0.4"
+android_logger = "0.15"
+pollster = "0.4"
+android_system_properties = "0.1"
+
+[profile.release]
+debug = "line-tables-only"

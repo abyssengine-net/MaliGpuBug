@@ -1,0 +1,8 @@
+target/
+*.apk
+*.apk.idsig
+*.mp4
+*.txt
+*.values
+*.dark
+*-frame-*.png
